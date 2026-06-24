@@ -50,6 +50,26 @@ namespace ECommerceBE.Presistance.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            IsDeleted = false,
+                            Name = "Electronics"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222222"),
+                            IsDeleted = false,
+                            Name = "Fashion"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
+                            IsDeleted = false,
+                            Name = "Home & Kitchen"
+                        });
                 });
 
             modelBuilder.Entity("ECommerceBE.Models.Domain.Product", b =>
@@ -90,6 +110,53 @@ namespace ECommerceBE.Presistance.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Description = "Apple flagship smartphone",
+                            IsDeleted = false,
+                            Name = "iPhone 16 Pro",
+                            Price = 999.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Description = "Samsung flagship smartphone",
+                            IsDeleted = false,
+                            Name = "Samsung Galaxy S25",
+                            Price = 899.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
+                            CategoryId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Description = "100% Cotton T-Shirt",
+                            IsDeleted = false,
+                            Name = "Men's Casual T-Shirt",
+                            Price = 24.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"),
+                            CategoryId = new Guid("33333333-3333-3333-3333-333333333333"),
+                            Description = "Automatic coffee machine",
+                            IsDeleted = false,
+                            Name = "Coffee Maker",
+                            Price = 129.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"),
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Description = "16GB RAM, RTX 4060",
+                            IsDeleted = false,
+                            Name = "Gaming Laptop",
+                            Price = 1499.99m
+                        });
                 });
 #pragma warning restore 612, 618
         }

@@ -1,6 +1,7 @@
 ﻿using ECommerceBE.Models.Domain;
 using ECommerceBE.Models.Domain.Common;
 using Microsoft.EntityFrameworkCore;
+using System;
 using DbContext = Microsoft.EntityFrameworkCore.DbContext;
 
 namespace ECommerceBE.Presistance.Data;
@@ -42,8 +43,9 @@ public class ApplicationContext : DbContext
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationContext).Assembly);
 
+        base.OnModelCreating(modelBuilder);
     }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
